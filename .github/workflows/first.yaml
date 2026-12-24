@@ -9,7 +9,8 @@ jobs:
         steps:
             - uses: actions/checkout@v6
             - run: python hello.py
-    
+            - run: python hello.py
+            - run: python hello.py
     hey:
         runs-on: ubuntu-latest
 
