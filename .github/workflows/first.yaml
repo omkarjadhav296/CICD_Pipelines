@@ -1,19 +1,17 @@
-name: First Workflow
+name: Job Isolation
 
-on: [push, pull_request]
+on: [push]
 
 jobs:
-    hello:
+    producer:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v6
-            - run: python hello.py
-            - run: python hello.py
-            - run: python hello.py
-    hey:
+            - run: echo "Hello from producer" > output.txt
+            - run: cat output.txt
+
+    consumer:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v6
-            - run: python hello.py
+            - run: cat output.txt
