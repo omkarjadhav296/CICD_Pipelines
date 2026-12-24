@@ -1,14 +1,19 @@
 name: First Workflow
 
-on:
-  push:
-    branches:
-      - main
+on: [push, pull_request]
 
 jobs:
-  hello:
-    runs-on: ubuntu-latest
+    hello:
+        runs-on: ubuntu-latest
 
-    steps:
-      - uses: actions/checkout@v6
-      - run: python hello.py
+        steps:
+            - uses: actions/checkout@v6
+            - run: python hello.py
+            - run: python hello.py
+            - run: python hello.py
+    hey:
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v6
+            - run: python hello.py
