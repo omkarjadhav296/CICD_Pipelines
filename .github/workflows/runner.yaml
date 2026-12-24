@@ -1,0 +1,31 @@
+name: Runners and Actions
+
+on:
+  push:
+
+jobs:
+  inspect:
+    name: Inspect runner (${{ matrix.os }})
+
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check Python version
+        run: python --version
+
+      - name: Execute Python program
+        run: python hello.py
