@@ -1,21 +1,20 @@
-name: Job Isolation
+name: Step Sharing
 
-on: [push]
+on: push
 
 jobs:
-    hello:
-        runs-on: ubuntu-latest
+  demonstrate:
+    runs-on: ubuntu-latest
 
-        steps:
-            - uses: actions/checkout@v6
-            - run: python hello.py
-            - run: exit 1
-            - run: echo "This will not execute"
+    steps:
+      - name: Create file
+        run: echo "Data Engineering" > output.txt
 
-    hey:
-        needs: hello
-        runs-on: ubuntu-latest
+      - name: Read file
+        run: cat output.txt
 
-        steps:
-            - uses: actions/checkout@v6
-            - run: python hello.py
+      - name: Append data
+        run: echo "GitHub Actions" >> output.txt
+
+      - name: Display final content
+        run: cat output.txt
