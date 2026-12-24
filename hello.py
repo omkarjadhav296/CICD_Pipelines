@@ -1,1 +1,1 @@
-print("Hello from GitHub Actions")
+print("Testing branch-specific execution")
