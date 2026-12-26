@@ -1,0 +1,31 @@
+name: Python CI
+
+on: 
+    push:
+    pull_request:
+
+jobs:
+    test:
+        name: Linting & Testing
+        runs-on: ubuntu_latest
+
+        steps:
+            - name: Checkoout repository
+              uses: actions/checkout@v6
+
+            - name: Setup-python
+              uses: actions/setup-python@v6
+              with:
+                python-version :  "3.12"
+            
+            - name: Install Dependencies
+              run: |
+                python -m pip install --upgrade pip
+                pip install -r requirements.txt
+
+            - name: Run Flake8 Linting
+              run: |
+                flake8 .
+            
+            - name: Run Pytest
+              run: pytest -v
