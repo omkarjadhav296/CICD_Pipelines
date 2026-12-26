@@ -1,0 +1,16 @@
+name: json_validation
+
+on:
+    pull_request
+
+jobs:
+    validate-json:
+        name: Validate JSON
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Validate data.json
+              run: python -m json.tool data.json
+
+            - name: Validation successful
+              run: echo "data.json is valid JSON"
