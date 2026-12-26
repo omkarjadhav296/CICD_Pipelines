@@ -10,7 +10,7 @@ jobs:
 
         steps:
             - name: Validate data.json
-              run: python -m json.tool ./data.json
+              run: python -m json.tool ../data.json
 
             - name: Validation successful
               run: echo "data.json is valid JSON"
