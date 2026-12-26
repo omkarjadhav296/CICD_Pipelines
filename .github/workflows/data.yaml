@@ -1,0 +1,28 @@
+name: Job Output Demo
+
+on: [push, pull_requests]
+
+jobs: 
+    first:
+        runs-on: [ubuntu_latest]
+        
+        outputs:
+            version: ${{ steps.generate.outputs.version }}
+
+        steps:
+            - name: generate version
+              id: generate
+              run:  echo "version- 1.0.0" >> $GITHUB_OUTPUT
+
+    second:
+        needs: first
+
+        runs-on: [ubuntu_latest]
+
+        steps:
+            - name: Read version
+              env:
+                VERSION: ${{ needs.first.outputs.version }}
+              run: echo "Received version: $VERSION"
+
+                    
