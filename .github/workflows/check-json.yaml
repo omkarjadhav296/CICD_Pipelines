@@ -1,16 +1,35 @@
-name: json_validation
+name: JSON Validation CI
 
 on:
-    pull_request
+  pull_request:
 
 jobs:
-    validate-json:
-        name: Validate JSON
-        runs-on: ubuntu-latest
+  validate:
+    name: Validate JSON file
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Validate data.json
-              run: python -m json.tool ../data.json
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-            - name: Validation successful
-              run: echo "data.json is valid JSON"
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Debug repository files
+        run: |
+          pwd
+          ls -la
+          find . -type f -name "*.json"
+
+      - name: Validate JSON syntax
+        run: |
+          if [ ! -f data.json ]; then
+            echo "::error::data.json is missing from the repository root"
+            exit 1
+          fi
+
+          python -m json.tool data.json > /dev/null
+
+          echo "data.json is valid JSON"
