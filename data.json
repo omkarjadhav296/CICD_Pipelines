@@ -1,7 +1,7 @@
 
 {
   "project": {
-    "name": "CI Validation Project",
+    "name": "CI Validation Project-featurebranch",
     "version": "1.0.0",
     "description": "Sample JSON data for CI pipeline validation"
   },
